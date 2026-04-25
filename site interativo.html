@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para o Amor da Minha Vida 💖</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: #fff;
+        }
+      .container {
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+      .tela { display: none; animation: fadeIn 0.8s; }
+      .tela.ativa { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { font-size: 28px; margin-bottom: 20px; line-height: 1.3; }
+        p { font-size: 18px; margin-bottom: 30px; opacity: 0.9; line-height: 1.5; }
+
+        button {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 8px;
+            transition: all 0.3s;
+        }
+        button:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+      .btn-sim { background: #ff69b4; border-color: #ff69b4; }
+      .btn-nao { background: transparent; font-size: 14px; opacity: 0.7; }
+
+        /* CORAÇÕES CAINDO */
+      .coracao {
+            position: fixed;
+            font-size: 20px;
+            animation: cair 3s linear forwards;
+            pointer-events: none;
+            z-index: 1;
+        }
+        @keyframes cair {
+            to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* FOTO POLAROID */
+      .polaroid {
+            background: white;
+            padding: 15px 15px 60px;
+            transform: rotate(-3deg);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin: 20px auto;
+            width: 250px;
+        }
+      .polaroid img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #f0f0f0;
+        }
+      .polaroid p {
+            color: #333;
+            font-family: 'Comic Sans MS', cursive;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+
+        /* CONTADOR */
+      .contador {
+            background: rgba(0,0,0,0.3);
+            padding: 25px;
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+      .contador-num {
+            font-size: 48px;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        /* CARTA */
+      .carta {
+            background: rgba(255,255,255,0.95);
+            color: #333;
+            padding: 30px 25px;
+            border-radius: 15px;
+            text-align: left;
+            font-size: 16px;
+            line-height: 1.7;
+            transform: rotate(1deg);
+        }
+      .carta h3 { color: #764ba2; margin-bottom: 15px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- TELA 1: PERGUNTA INICIAL -->
+        <div class="tela ativa" id="tela1">
+            <h1>Oi, meu amor 💕</h1>
+            <p>Fiz uma coisinha pra você...<br>Quer ver?</p>
+            <button class="btn-sim" onclick="proximaTela(2)">Quero sim! 🥰</button>
+            <button class="btn-nao" onclick="fugir(this)">Não 😒</button>
+        </div>
+
+        <!-- TELA 2: CHUVA DE CORAÇÕES -->
+        <div class="tela" id="tela2">
+            <h1>Primeiro, uma chuva de amor pra você</h1>
+            <p>Você merece todos os corações do mundo</p>
+            <button onclick="chuvaCoracoes(); setTimeout(()=>proximaTela(3), 2000)">💖 Começar</button>
+        </div>
+
+        <!-- TELA 3: MOTIVOS -->
+        <div class="tela" id="tela3">
+            <h1>3 motivos pelos quais te amo:</h1>
+            <p id="motivo">1. Seu sorriso ilumina meu dia inteiro ☀️</p>
+            <button onclick="trocarMotivo()">Próximo motivo →</button>
+        </div>
+
+        <!-- TELA 4: CONTADOR -->
+        <div class="tela" id="tela4">
+            <h1>Nosso tempo juntos</h1>
+            <div class="contador">
+                <p>Estamos juntos há</p>
+                <div class="contador-num" id="dias">0</div>
+                <p>dias de puro amor</p>
+            </div>
+            <button onclick="proximaTela(5)">Continuar 💕</button>
+        </div>
+
+        <!-- TELA 5: PERGUNTA FINAL -->
+        <div class="tela" id="tela5">
+            <h1>Última pergunta...</h1>
+            <p>Você aceita ser o amor da minha vida<br>pra sempre?</p>
+            <button class="btn-sim" onclick="proximaTela(6)">SIM! Mil vezes sim! 💍</button><br>
+            <button class="btn-nao" id="btnNao2" onclick="fugir(this)">vou pensar...</button>
+        </div>
+
+        <!-- TELA 6: FINAL -->
+        <div class="tela" id="tela6">
+            <h1>EU TE AMO! 💖</h1>
+            <div class="carta">
+                <h3>Minha Carta Pra Você</h3>
+                <p>Amor da minha vida,</p>
+                <p>Desde que você chegou, tudo ficou mais colorido. Você é meu porto seguro, minha risada favorita e meu sonho realizado.</p>
+                <p>Obrigado por existir e por me escolher todos os dias.</p>
+                <p><b>Te amo infinito ♾️</b></p>
+                <p style="text-align: right; margin-top: 20px;">Com todo meu amor,<br>Seu namorado</p>
+            </div>
+            <button onclick="chuvaCoracoes()">Mais amor 💕</button>
+        </div>
+
+    </div>
+
+<script>
+let telaAtual = 1;
+let motivoAtual = 0;
+const motivos = [
+    "1. Seu sorriso ilumina meu dia inteiro ☀️",
+    "2. Seu abraço é meu lugar favorito no mundo 🤗",
+    "3. Você me faz querer ser melhor todo dia ✨"
+];
+
+// Trocar tela
+function proximaTela(num) {
+    document.getElementById('tela' + telaAtual).classList.remove('ativa');
+    document.getElementById('tela' + num).classList.add('ativa');
+    telaAtual = num;
+
+    if(num === 4) iniciarContador();
+    if(num === 6) {
+        setTimeout(chuvaCoracoes, 500);
+        setTimeout(chuvaCoracoes, 1500);
+    }
+}
+
+// Botão "não" foge
+function fugir(btn) {
+    btn.style.position = 'absolute';
+    btn.style.left = Math.random() * 60 + 20 + '%';
+    btn.style.top = Math.random() * 60 + 20 + '%';
+    btn.innerText = 'Pega se for capaz 😜';
+}
+
+// Chuva de corações
+function chuvaCoracoes() {
+    for(let i = 0; i < 30; i++) {
+        setTimeout(() => {
+            let coracao = document.createElement('div');
+            coracao.className = 'coracao';
+            coracao.innerText = ['💖','💕','💗','💓','💝'][Math.floor(Math.random()*5)];
+            coracao.style.left = Math.random() * 100 + '%';
+            coracao.style.animationDuration = Math.random() * 2 + 2 + 's';
+            document.body.appendChild(coracao);
+            setTimeout(() => coracao.remove(), 3000);
+        }, i * 100);
+    }
+}
+
+// Trocar motivos
+function trocarMotivo() {
+    motivoAtual = (motivoAtual + 1) % motivos.length;
+    document.getElementById('motivo').innerText = motivos[motivoAtual];
+    if(motivoAtual === 2) {
+        setTimeout(() => proximaTela(4), 1000);
+    }
+}
+
+// Contador de dias - TROCA A DATA AQUI
+function iniciarContador() {
+    const dataInicio = new Date('2024-01-15'); // 👈 COLOCA A DATA DE VOCÊS AQUI
+    const hoje = new Date();
+    const dias = Math.floor((hoje - dataInicio) / (1000 * 60 * 60 * 24));
+
+    let contador = 0;
+    let el = document.getElementById('dias');
+    let interval = setInterval(() => {
+        el.innerText = contador;
+        contador += Math.ceil(dias/50);
+        if(contador >= dias) {
+            el.innerText = dias;
+            clearInterval(interval);
+        }
+    }, 30);
+}
+</script>
+</body>
+</html>
